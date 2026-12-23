@@ -1,0 +1,59 @@
+schema_version: 1
+
+context:
+  name: concurrent-ruby
+  version: "1.3.8"
+  ruby_min: "3.3"
+
+package:
+  name: rb-concurrent-ruby
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/concurrent-ruby/concurrent.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r concurrent -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r concurrent -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/concurrent-ruby
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: Modern concurrency tools including agents, futures, promises, thread pools, actors, supervisors, and more.
+  documentation: http://www.rubydoc.info/gems/concurrent-ruby
+  repository: https://github.com/ruby-concurrency/concurrent-ruby
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - svengiegerich
+    - janjagusch
+    - abloemert
+    - conda-forge/ruby
